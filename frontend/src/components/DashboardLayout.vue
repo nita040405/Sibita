@@ -54,7 +54,9 @@ function navigate(view) {
     ></button>
     <aside class="dashboard-sidebar" :class="{ 'dashboard-sidebar--open': mobileMenuOpen }">
       <a class="sidebar-brand" href="#beranda" @click.prevent="navigate('beranda')">
-        <img class="sidebar-brand__logo" src="/images/logo-uinsi-transparent.png" alt="Logo UINSI" />
+        <span class="sidebar-brand__logo-tile">
+          <img class="sidebar-brand__logo" src="/images/logo-uinsi.webp" alt="Logo lengkap UINSI Samarinda" width="60" height="60" />
+        </span>
         <span class="sidebar-brand__copy">
           <strong>SIBITA</strong>
           <small>Sistem Bimbingan Tugas Akhir</small>
@@ -190,13 +192,24 @@ function navigate(view) {
   text-decoration: none;
 }
 
+.sidebar-brand__logo-tile {
+  display: block;
+  width: 3.75rem;
+  height: 3.75rem;
+  flex: 0 0 3.75rem;
+  overflow: hidden;
+  border: 1px solid rgb(16 67 47 / 10%);
+  border-radius: 0.82rem;
+  background: #fff;
+  box-shadow: 0 0.3rem 0.75rem rgb(0 0 0 / 12%);
+}
+
 .sidebar-brand__logo {
   display: block;
-  width: 3.1rem;
-  height: 3.1rem;
-  flex: 0 0 3.1rem;
-  object-fit: contain;
-  filter: drop-shadow(0 0.2rem 0.35rem rgb(0 0 0 / 18%));
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
 }
 
 .sidebar-brand__copy,

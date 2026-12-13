@@ -122,8 +122,13 @@ async function submitLoginForm() {
   <main class="login-page">
     <section class="brand-panel" aria-labelledby="brand-title">
       <div class="brand-lockup">
-        <img class="brand-logo" src="/images/logo-uinsi-transparent.png" alt="Logo UINSI" />
-        <span class="brand-name">SIBITA</span>
+        <span class="brand-logo-tile">
+          <img class="brand-logo" src="/images/logo-uinsi.webp" alt="Logo lengkap UINSI Samarinda" width="82" height="82" />
+        </span>
+        <span class="brand-lockup__copy">
+          <span class="brand-name">SIBITA</span>
+          <span class="brand-app-name">Sistem Bimbingan Tugas Akhir</span>
+        </span>
       </div>
 
       <p class="brand-eyebrow">Layanan Akademik</p>
@@ -334,20 +339,37 @@ async function submitLoginForm() {
 .brand-lockup {
   display: flex;
   width: fit-content;
-  flex-direction: column;
   align-items: center;
-  gap: 0.3rem;
+  gap: 1rem;
   margin-bottom: clamp(1.5rem, 4vh, 2.5rem);
-  text-align: center;
+  text-align: left;
+}
+
+.brand-lockup__copy {
+  display: grid;
+  min-width: 0;
+  gap: 0.2rem;
+  text-align: left;
+}
+
+.brand-logo-tile {
+  display: block;
+  width: 5.15rem;
+  height: 5.15rem;
+  flex: 0 0 5.15rem;
+  overflow: hidden;
+  border: 1px solid rgb(255 255 255 / 82%);
+  border-radius: 0.95rem;
+  background: #fff;
+  box-shadow: 0 0.35rem 0.7rem rgb(6 33 18 / 18%);
 }
 
 .brand-logo {
   display: block;
-  width: 4.2rem;
-  height: 5.15rem;
-  flex: 0 0 auto;
-  object-fit: contain;
-  filter: drop-shadow(0 0.35rem 0.7rem rgb(6 33 18 / 28%));
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
 }
 
 .brand-name {
@@ -355,6 +377,14 @@ async function submitLoginForm() {
   font-size: 1.25rem;
   font-weight: 780;
   letter-spacing: 0.015em;
+}
+
+.brand-app-name {
+  max-width: 28rem;
+  color: rgb(255 255 255 / 92%);
+  font-size: 0.84rem;
+  font-weight: 650;
+  line-height: 1.35;
 }
 
 .brand-eyebrow,
